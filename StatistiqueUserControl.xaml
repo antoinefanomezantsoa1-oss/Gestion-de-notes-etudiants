@@ -1,0 +1,147 @@
+<UserControl x:Class="MyWpfApp.StatistiqueUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Loaded="UserControl_Loaded"
+             Background="#F4F6F9"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             TextOptions.TextFormattingMode="Display">
+
+    <UserControl.Resources>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F1F5F9"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F1F5F9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Filters -->
+            <RowDefinition Height="Auto"/> <!-- Summary Cards -->
+            <RowDefinition Height="*"/>    <!-- Data Table -->
+        </Grid.RowDefinitions>
+
+        <!-- Top Filter Bar -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="15,10" Margin="0,0,0,20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="1" Direction="270" Color="#000000" Opacity="0.04"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Niveau:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbNiveau" Width="110" Height="34" Margin="0,0,20,0">
+                    <ComboBoxItem Content="Tous" IsSelected="True"/>
+                    <ComboBoxItem Content="L1"/>
+                    <ComboBoxItem Content="L2"/>
+                    <ComboBoxItem Content="L3"/>
+                    <ComboBoxItem Content="M1"/>
+                    <ComboBoxItem Content="M2"/>
+                </ComboBox>
+
+                <TextBlock Text="Année:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbAnnee" Width="110" Height="34" IsEditable="True" Margin="0,0,20,0">
+                    <ComboBoxItem Content="2026" IsSelected="True"/>
+                    <ComboBoxItem Content="2025"/>
+                    <ComboBoxItem Content="2024"/>
+                </ComboBox>
+
+                <Button x:Name="BtnFilter" Content="🔍  Filtrer" Width="110" Height="34" 
+                        Background="#3B82F6" Foreground="White" FontWeight="SemiBold" Click="BtnFilter_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Analytics Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1: Total Enrolled -->
+            <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="20" Margin="0,0,10,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="👥 Total Étudiants Inscrits" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
+                    <TextBlock x:Name="LblInscritsVal" Text="0" FontSize="28" FontWeight="Bold" Foreground="#0F172A" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 2: Average Grade -->
+            <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="20" Margin="10,0,0,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="📈 Moyenne Générale du Niveau" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
+                    <TextBlock x:Name="LblMoyenneVal" Text="0.00 / 20" FontSize="28" FontWeight="Bold" Foreground="#10B981" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Performance Table -->
+        <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="📊 Performance par Matière" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
+
+                <DataGrid x:Name="DgvMatiereStats" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                          RenderOptions.ClearTypeHint="Enabled"
+                          TextOptions.TextRenderingMode="ClearType">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Code" Binding="{Binding CodeMatiere}" Width="100"/>
+                        <DataGridTextColumn Header="Libellé" Binding="{Binding Libelle}" Width="*"/>
+                        <DataGridTextColumn Header="Moyenne" Binding="{Binding Moyenne, StringFormat={}{0:F2}}" Width="110"/>
+                        <DataGridTextColumn Header="Note Min" Binding="{Binding NoteMin, StringFormat={}{0:F2}}" Width="110"/>
+                        <DataGridTextColumn Header="Note Max" Binding="{Binding NoteMax, StringFormat={}{0:F2}}" Width="110"/>
+                        <DataGridTextColumn Header="Taux Réussite (%)" Binding="{Binding TauxReussite, StringFormat={}{0:F1}%}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
