@@ -159,7 +159,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="📋 Liste des Matières" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
+                <TextBlock Grid.Row="0" Text=" Liste des Matières" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
 
                 <DataGrid x:Name="DgvMatieres" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" 
                           SelectionChanged="DgvMatieres_SelectionChanged">

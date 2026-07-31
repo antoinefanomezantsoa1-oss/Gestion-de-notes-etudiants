@@ -98,7 +98,7 @@
                     <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
                 </Border.Effect>
                 <StackPanel>
-                    <TextBlock Text="👥 Total Étudiants Inscrits" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
+                    <TextBlock Text="Total Étudiants Inscrits" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
                     <TextBlock x:Name="LblInscritsVal" Text="0" FontSize="28" FontWeight="Bold" Foreground="#0F172A" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
@@ -109,7 +109,7 @@
                     <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
                 </Border.Effect>
                 <StackPanel>
-                    <TextBlock Text="📈 Moyenne Générale du Niveau" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
+                    <TextBlock Text="Moyenne Générale du Niveau" FontSize="13" FontWeight="SemiBold" Foreground="#64748B"/>
                     <TextBlock x:Name="LblMoyenneVal" Text="0.00 / 20" FontSize="28" FontWeight="Bold" Foreground="#10B981" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
@@ -127,7 +127,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="📊 Performance par Matière" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
+                <TextBlock Grid.Row="0" Text="Performance par Matière" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
 
                 <DataGrid x:Name="DgvMatiereStats" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
                           RenderOptions.ClearTypeHint="Enabled"
