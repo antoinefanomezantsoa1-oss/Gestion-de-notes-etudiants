@@ -20,6 +20,8 @@ namespace MyWpfApp
         private void BtnEtudiants_Click(object sender, RoutedEventArgs e) => NavigateToEtudiants();
         private void BtnMatieres_Click(object sender, RoutedEventArgs e) => NavigateToMatieres();
         private void BtnNotes_Click(object sender, RoutedEventArgs e) => NavigateToNotes();
+        private void BtnClassement_Click(object sender, RoutedEventArgs e) => NavigateToClassement();
+        private void BtnResultats_Click(object sender, RoutedEventArgs e) => NavigateToResultats();
         private void BtnStats_Click(object sender, RoutedEventArgs e) => NavigateToStats();
 
         private void NavigateToEtudiants()
@@ -38,6 +40,26 @@ namespace MyWpfApp
         {
             MainContent.Content = new NoteUserControl();
             SetActiveButton(BtnNotes);
+        }
+
+        private void NavigateToClassement()
+        {
+            try
+            {
+                MainContent.Content = new ClassementUserControl();
+                SetActiveButton(BtnClassement);
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show($"Error loading Classement:\n\n{ex.Message}\n\n{ex.InnerException?.Message}", 
+                                "Navigation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void NavigateToResultats()
+        {
+            MainContent.Content = new ResultatUserControl();
+            SetActiveButton(BtnResultats);
         }
 
         private void NavigateToStats()
@@ -60,6 +82,14 @@ namespace MyWpfApp
             BtnNotes.Background = Brushes.Transparent;
             BtnNotes.Foreground = inactiveFg;
             BtnNotes.FontWeight = FontWeights.Medium;
+
+            BtnClassement.Background = Brushes.Transparent;
+            BtnClassement.Foreground = inactiveFg;
+            BtnClassement.FontWeight = FontWeights.Medium;
+
+            BtnResultats.Background = Brushes.Transparent;
+            BtnResultats.Foreground = inactiveFg;
+            BtnResultats.FontWeight = FontWeights.Medium;
 
             BtnStats.Background = Brushes.Transparent;
             BtnStats.Foreground = inactiveFg;

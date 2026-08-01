@@ -27,7 +27,7 @@
                                               VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <!-- Subtle Dark Hover (No bright white flash!) -->
+                            <!-- Subtle Dark Hover -->
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#1E293B"/>
                                 <Setter Property="Foreground" Value="#F8FAFC"/>
@@ -53,6 +53,8 @@
                 <Button x:Name="BtnEtudiants" Content="👨‍🎓   Étudiants" Style="{StaticResource SidebarBtn}" Click="BtnEtudiants_Click"/>
                 <Button x:Name="BtnMatieres" Content="📚   Matières" Style="{StaticResource SidebarBtn}" Click="BtnMatieres_Click"/>
                 <Button x:Name="BtnNotes" Content="📝   Notes" Style="{StaticResource SidebarBtn}" Click="BtnNotes_Click"/>
+                <Button x:Name="BtnClassement" Content="🏆   Classement" Style="{StaticResource SidebarBtn}" Click="BtnClassement_Click"/>
+                <Button x:Name="BtnResultats" Content="🎓   Résultats" Style="{StaticResource SidebarBtn}" Click="BtnResultats_Click"/>
                 <Button x:Name="BtnStats" Content="📊   Statistiques" Style="{StaticResource SidebarBtn}" Click="BtnStats_Click"/>
             </StackPanel>
         </Border>

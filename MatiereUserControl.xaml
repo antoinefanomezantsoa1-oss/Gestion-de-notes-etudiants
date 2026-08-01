@@ -2,68 +2,56 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Loaded="UserControl_Loaded"
-             Background="#F4F6F9">
+             Background="#F8FAFC">
 
     <UserControl.Resources>
-        <!-- Modern Input TextBox Style -->
-        <Style TargetType="TextBox">
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#E2E8F0"/>
-            <Setter Property="Background" Value="#F8FAFC"/>
+        <!-- Form Button Base Style -->
+        <Style x:Key="ModernBtn" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="border" Background="{TemplateBinding Background}" 
-                                BorderBrush="{TemplateBinding BorderBrush}" 
-                                BorderThickness="{TemplateBinding BorderThickness}" 
-                                CornerRadius="6">
-                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false"/>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="border" Property="BorderBrush" Value="#3B82F6"/>
-                                <Setter TargetName="border" Property="Background" Value="#FFFFFF"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <!-- Modern DataGrid Style -->
-        <Style TargetType="DataGrid">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#F1F5F9"/>
-            <Setter Property="RowHeight" Value="40"/>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
             <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#F8FAFC"/>
-            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="Foreground" Value="#334155"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Height" Value="38"/>
             <Setter Property="Padding" Value="12,0"/>
             <Setter Property="BorderThickness" Value="0,0,0,1"/>
             <Setter Property="BorderBrush" Value="#E2E8F0"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
         <Style TargetType="DataGridRow">
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#F1F5F9"/>
+                    <Setter Property="Background" Value="#F8FAFC"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
                     <Setter Property="Background" Value="#EFF6FF"/>
-                    <Setter Property="Foreground" Value="#1E3A8A"/>
+                    <Setter Property="Foreground" Value="#1D4ED8"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -75,102 +63,58 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Left Column: Form Card -->
-        <Border Grid.Column="0" Background="White" CornerRadius="12" Margin="0,0,20,0" Padding="20">
+        <!-- Form Section -->
+        <Border Grid.Column="0" Background="White" CornerRadius="10" Margin="0,0,20,0" Padding="20">
             <Border.Effect>
-                <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
+                <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.04" Direction="270"/>
             </Border.Effect>
-            
+
             <StackPanel>
-                <TextBlock Text="Gestion des Matières" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,20"/>
+                <TextBlock Text="Gestion des Matières" FontSize="18" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,20"/>
 
-                <TextBlock Text="Code Matière" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtCode" Margin="0,0,0,15"/>
+                <TextBlock Text="Code Matière" FontSize="11" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtCode" Margin="0,0,0,14"/>
 
-                <TextBlock Text="Libellé" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtLibelle" Margin="0,0,0,15"/>
+                <TextBlock Text="Libellé" FontSize="11" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtLibelle" Margin="0,0,0,14"/>
 
-                <TextBlock Text="Coefficient" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtCoeff" Margin="0,0,0,15"/>
+                <TextBlock Text="Coefficient" FontSize="11" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtCoeff" Margin="0,0,0,14"/>
 
-                <TextBlock Text="Semestre" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtSemestre" Margin="0,0,0,25"/>
+                <TextBlock Text="Code Semestre" FontSize="11" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtSemestre" Margin="0,0,0,24"/>
 
-                <!-- Action Buttons -->
-                <Button x:Name="BtnAdd" Content="➕  Ajouter" Height="38" Margin="0,0,0,8" 
-                        Background="#10B981" Foreground="White" FontWeight="SemiBold" FontSize="13"
-                        Click="BtnAdd_Click" Cursor="Hand">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
+                <!-- 1. Primary Action Button (Green for Add, Orange for Edit) -->
+                <Button x:Name="BtnSave" Content="➕  Ajouter la matière" Style="{StaticResource ModernBtn}" 
+                        Background="#10B981" Foreground="White" Margin="0,0,0,10" Click="BtnSave_Click"/>
 
-                <Button x:Name="BtnUpdate" Content="✏️  Modifier" Height="38" Margin="0,0,0,8" 
-                        Background="#F59E0B" Foreground="White" FontWeight="SemiBold" FontSize="13"
-                        Click="BtnUpdate_Click" Cursor="Hand">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
+                <!-- 2. Delete Button (Solid Red) -->
+                <Button x:Name="BtnDelete" Content="🗑️  Supprimer la matière" Style="{StaticResource ModernBtn}" 
+                        Background="#EF4444" Foreground="White" Margin="0,0,0,10" Click="BtnDelete_Click"/>
 
-                <Button x:Name="BtnDelete" Content="🗑️  Supprimer" Height="38" Margin="0,0,0,8" 
-                        Background="#EF4444" Foreground="White" FontWeight="SemiBold" FontSize="13"
-                        Click="BtnDelete_Click" Cursor="Hand">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
-
-                <Button x:Name="BtnClear" Content="🔄  Réinitialiser" Height="34" 
-                        Background="#E2E8F0" Foreground="#475569" FontWeight="SemiBold" FontSize="12"
-                        Click="BtnClear_Click" Cursor="Hand">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
+                <!-- 3. Reset Button (Neutral Slate) -->
+                <Button x:Name="BtnClear" Content="🔄  Réinitialiser" Style="{StaticResource ModernBtn}" 
+                        Background="#F1F5F9" Foreground="#334155" Click="BtnClear_Click"/>
             </StackPanel>
         </Border>
 
-        <!-- Right Column: Data Table Card -->
-        <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="20">
+        <!-- Table Section -->
+        <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="14">
             <Border.Effect>
-                <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.05"/>
+                <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.04" Direction="270"/>
             </Border.Effect>
 
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0" Text=" Liste des Matières" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,15"/>
-
-                <DataGrid x:Name="DgvMatieres" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" 
-                          SelectionChanged="DgvMatieres_SelectionChanged">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Code" Binding="{Binding CodeMatiere}" Width="120"/>
-                        <DataGridTextColumn Header="Libellé" Binding="{Binding Libelle}" Width="*"/>
-                        <DataGridTextColumn Header="Coefficient" Binding="{Binding Coeff}" Width="110"/>
-                        <DataGridTextColumn Header="Semestre" Binding="{Binding IdSemestre}" Width="110"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Grid>
+            <DataGrid x:Name="DgvMatieres" AutoGenerateColumns="False" IsReadOnly="True" 
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9" 
+                      RowHeight="38" FontSize="13" Background="Transparent" BorderThickness="0"
+                      SelectionChanged="DgvMatieres_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code" Binding="{Binding CodeMatiere}" Width="110" FontWeight="SemiBold"/>
+                    <DataGridTextColumn Header="Libellé" Binding="{Binding Libelle}" Width="*"/>
+                    <DataGridTextColumn Header="Coefficient" Binding="{Binding Coeff}" Width="100"/>
+                    <DataGridTextColumn Header="Semestre" Binding="{Binding IdSemestre}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
         </Border>
     </Grid>
 </UserControl>

@@ -1,12 +1,14 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace MyWpfApp
 {
     public partial class MatiereUserControl : UserControl
     {
         private readonly MatiereRepository _repository = new MatiereRepository();
+        private bool _isEditMode = false;
 
         public MatiereUserControl()
         {
@@ -30,26 +32,63 @@ namespace MyWpfApp
             }
         }
 
-        private void BtnAdd_Click(object sender, RoutedEventArgs e)
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
-            SaveData();
-        }
+            try
+            {
+                string code = TxtCode.Text.Trim();
+                string libelle = TxtLibelle.Text.Trim();
 
-        private void BtnUpdate_Click(object sender, RoutedEventArgs e)
-        {
-            SaveData();
+                if (string.IsNullOrEmpty(code) || string.IsNullOrEmpty(libelle))
+                {
+                    MessageBox.Show("Le code et le libellé sont obligatoires.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                int.TryParse(TxtCoeff.Text.Trim(), out int coeff);
+
+                var matiere = new Matiere
+                {
+                    CodeMatiere = code,
+                    Libelle = libelle,
+                    Coeff = coeff,
+                    IdSemestre = TxtSemestre.Text.Trim()
+                };
+
+                if (_isEditMode)
+                {
+                    _repository.Update(matiere);
+                    MessageBox.Show("Matière modifiée avec succès !", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    _repository.Add(matiere);
+                    MessageBox.Show("Matière ajoutée avec succès !", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                LoadData();
+                ClearForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur: {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (DgvMatieres.SelectedItem is Matiere selected)
             {
-                if (MessageBox.Show("Voulez-vous supprimer cette matière ?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                if (MessageBox.Show($"Voulez-vous vraiment supprimer la matière '{selected.Libelle}' ?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     _repository.Delete(selected.CodeMatiere);
                     LoadData();
                     ClearForm();
                 }
+            }
+            else
+            {
+                MessageBox.Show("Veuillez sélectionner une matière dans le tableau à supprimer.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -62,33 +101,14 @@ namespace MyWpfApp
                 TxtCode.Text = selected.CodeMatiere;
                 TxtLibelle.Text = selected.Libelle;
                 TxtCoeff.Text = selected.Coeff.ToString();
-                TxtSemestre.Text = selected.IdSemestre ?? ""; // Populates semester in form on row click
-            }
-        }
+                TxtSemestre.Text = selected.IdSemestre ?? "";
 
-        private void SaveData()
-        {
-            try
-            {
-                int.TryParse(TxtCoeff.Text.Trim(), out int coeff);
+                // Lock Primary Key in edit mode to prevent key conflicts
+                TxtCode.IsReadOnly = true;
+                _isEditMode = true;
 
-                var matiere = new Matiere
-                {
-                    CodeMatiere = TxtCode.Text.Trim(),
-                    Libelle = TxtLibelle.Text.Trim(),
-                    Coeff = coeff,
-                    IdSemestre = TxtSemestre.Text.Trim() // Saves semester back to database
-                };
-
-                _repository.Add(matiere);
-                MessageBox.Show("Opération réussie !", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                LoadData();
-                ClearForm();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Erreur: {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                BtnSave.Content = "💾 Enregistrer les modifications";
+                BtnSave.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
             }
         }
 
@@ -98,6 +118,13 @@ namespace MyWpfApp
             TxtLibelle.Clear();
             TxtCoeff.Clear();
             TxtSemestre.Clear();
+
+            TxtCode.IsReadOnly = false;
+            _isEditMode = false;
+
+            BtnSave.Content = "➕ Ajouter la matière";
+            BtnSave.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2563EB"));
+
             DgvMatieres.UnselectAll();
         }
     }

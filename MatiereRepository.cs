@@ -4,7 +4,6 @@ using MySqlConnector;
 
 namespace MyWpfApp
 {
-    // Simple class representing a Matière object
     public class Matiere
     {
         public string CodeMatiere { get; set; } = string.Empty;
@@ -15,16 +14,15 @@ namespace MyWpfApp
 
     public class MatiereRepository
     {
-        // 1. READ ALL (GetAll)
         public List<Matiere> GetAll()
         {
-            List<Matiere> matieres = new List<Matiere>();
+            var matieres = new List<Matiere>();
 
             using (var conn = DbConnect.GetConnection())
             {
                 conn.Open();
                 string sql = "SELECT code_matiere, libelle, coeff, id_semestre FROM MATIERE";
-                
+
                 using (var cmd = new MySqlCommand(sql, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -45,7 +43,6 @@ namespace MyWpfApp
             return matieres;
         }
 
-        // 2. CREATE (Add)
         public bool Add(Matiere m)
         {
             using (var conn = DbConnect.GetConnection())
@@ -66,7 +63,6 @@ namespace MyWpfApp
             }
         }
 
-        // 3. UPDATE
         public bool Update(Matiere m)
         {
             using (var conn = DbConnect.GetConnection())
@@ -87,7 +83,6 @@ namespace MyWpfApp
             }
         }
 
-        // 4. DELETE
         public bool Delete(string codeMatiere)
         {
             using (var conn = DbConnect.GetConnection())
